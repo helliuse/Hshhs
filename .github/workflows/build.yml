@@ -1,0 +1,25 @@
+name: Build Fabric 1.21.4 Mod
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o gta6_fabric_1_21_4.zip
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Build Mod JAR
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gta6-vicecity-1.21.4-jar
+          path: build/libs/*.jar
